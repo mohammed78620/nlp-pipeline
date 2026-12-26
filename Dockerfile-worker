@@ -22,7 +22,7 @@ RUN export ICU_VERSION=`pkg-config --modversion icu-i18n`
 RUN pip3 install celery pyicu
 RUN pip install "virtualenv==20.21.1" && pip install "poetry==$POETRY_VERSION" && poetry --version
 RUN pip install pycld2 polyglot
-RUN pip install "git+https://github.com/mohammed78620/LSH.git@poetry_build"
+RUN pip install "git+https://github.com/mohammed78620/LSH.git@bbfee2e717e8499eefbdfa2e371793a9833c68d6"
 
 # Set up GCP authentication for poetry
 ENV GOOGLE_APPLICATION_CREDENTIALS=/tmp/.config/gcloud/.application_default_credentials.json

@@ -73,6 +73,7 @@ class TestBolProductExtractionPrecleaning:
         else:
             assert result == expected
 
+    @pytest.mark.live
     @pytest.mark.parametrize(
         "text, strip_terms, expected, not_expected",
         [
@@ -101,6 +102,7 @@ class TestBolProductExtractionPrecleaning:
         result = BolProductExtractionPrecleaning().update_record(bol_product_article, "TEST PRODUCT")
         assert result is not None
 
+    @pytest.mark.live
     @pytest.mark.parametrize(
         "text_override, expected",
         [

@@ -171,6 +171,40 @@ Alternatively, tests can be run from source ( prior to having a poetry environme
 poetry run pytest
 ```
 
+## Offline by default
+Tests don't need RabbitMQ, celery workers, GCP credentials or the NER, RE, NEL and DE endpoints:
+
+- `conftest.py` switches Celery to an in-memory broker and blanks out API keys.
+- `nlp_pipeline/tests/fakes.py` replaces the Vertex AI and GCS clients. The fake models follow simple rules, e.g. "X supplies Y" is a relation. To use a new company in a test, add it to `KNOWN_ORGS`.
+- `test_directory_reader_pipeline.py` runs the whole Directory Reader chain this way, from download to publish.
+
+Tests that need a real model answer, or Postgres, are marked `@pytest.mark.live` and skipped by default. This covers `tests/integration` and parts of the BOL and product pipelines.
+
+Set `NLP_LIVE_TESTS=1` to run them, using the real services from `.env` in all tests. Be careful: this **deletes** everything under your output path in the test bucket. To run only the live unit tests in PowerShell:
+```powershell
+$env:NLP_LIVE_TESTS = "1"
+pytest nlp_pipeline/tests/unittests -m live
+Remove-Item Env:NLP_LIVE_TESTS
+```
+
+## Setup on Windows
+Use Python 3.11, as the locked dependencies don't work on 3.14. `lsh`, `polyglot`, `pycld2` and `pyicu` aren't in `pyproject.toml`, so they're installed separately. Building `lsh` needs a C++ compiler; these PowerShell commands use MinGW (`g++` must be on your `PATH`).
+```powershell
+uv venv --python 3.11 .venv
+.venv\Scripts\activate
+poetry install
+
+$env:PYTHONUTF8 = "1"
+uv pip install pycld2 polyglot https://github.com/cgohlke/pyicu-build/releases/download/v2.16.2/pyicu-2.16.2-cp311-cp311-win_amd64.whl
+
+"[build]`ncompiler=mingw32`n[build_ext]`ncompiler=mingw32`ndefine=MS_WIN64" | Set-Content "$env:TEMP\mingw.cfg"
+$env:DIST_EXTRA_CONFIG = "$env:TEMP\mingw.cfg"
+$env:LDFLAGS = "-static"
+uv pip install "git+https://github.com/mohammed78620/LSH.git@bbfee2e717e8499eefbdfa2e371793a9833c68d6"
+
+pytest nlp_pipeline/tests/unittests/tasks/test_directory_reader_pipeline.py
+```
+
 # starting celery worker
 to start worker run command below
 ```

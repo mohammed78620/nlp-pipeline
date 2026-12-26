@@ -60,6 +60,7 @@ def bol_products_batch_1(bol_products_1):
     return data
 
 
+@pytest.mark.live
 @pytest.mark.parametrize(
     "batch_fixture, expected_fixture",
     [

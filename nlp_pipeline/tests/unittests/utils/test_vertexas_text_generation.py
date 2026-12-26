@@ -1,7 +1,10 @@
+import pytest
+
 from nlp_pipeline.settings import BOL_PE_GCP_LOCATION, BOL_PE_HYPERPARAMETERS, BOL_PE_LLM_MODEL, GOOGLE_PROJECT_ID
 from nlp_pipeline.utils.vertexai_text_generation import LLMPrediction
 
 
+@pytest.mark.live
 class TestLLMPrediction:
     def test__init__(self):
         llm = LLMPrediction(GOOGLE_PROJECT_ID, BOL_PE_GCP_LOCATION, BOL_PE_LLM_MODEL, BOL_PE_HYPERPARAMETERS)

@@ -28,6 +28,7 @@ def bol_product_description_01():
     return data
 
 
+@pytest.mark.live
 def test_semi_run_pipeline(bol_product_description_01):
     """
     Test passing an article through BOL Product Extraction (bypassing file usage)

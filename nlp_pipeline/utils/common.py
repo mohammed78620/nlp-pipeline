@@ -44,7 +44,7 @@ def create_compressed_file(data: Any, file_name: str, location: str, as_jsonl: b
 
         file_path = f"{tmp_dir}/{file_name_with_ext}"
 
-        with open(file_path, "w+") as f:
+        with open(file_path, "w+", encoding="utf-8") as f:
             if as_jsonl:
                 for row in data:
                     serialised = ujson.dumps(row)

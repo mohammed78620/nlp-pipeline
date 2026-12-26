@@ -86,6 +86,7 @@ class TestBolProductExtraction:
         result = task.form_query(text)
         assert result == expected
 
+    @pytest.mark.live
     @pytest.mark.parametrize(
         "text, expected",
         [
@@ -106,6 +107,7 @@ class TestBolProductExtraction:
         result = BolProductExtraction().update_record(bol_product_precleaned_article, ["Test Product"])
         assert result is not None
 
+    @pytest.mark.live
     def test_run(self, bol_product_precleaned_article):
         result = BolProductExtraction().run([bol_product_precleaned_article])
         assert len(result) == 1

@@ -149,6 +149,7 @@ def test_get_vid(input_fixture, expected_value, request):
     assert result_vid == expected_value
 
 
+@pytest.mark.live
 def test_run(article_batch_with_products_1, test_db):
     result = PublishProductToGcp().run(article_batch_with_products_1)
 
