@@ -107,6 +107,7 @@ def article_batch_with_products_3(article_with_products_3):
     return data
 
 
+@pytest.mark.live
 @pytest.mark.parametrize(
     "products_fixture, expected_fixture",
     [
@@ -135,6 +136,7 @@ def test_embed(products_fixture, expected_fixture, request):
         assert len(result_value["embedding"]) == expected_value["embedding_length"]
 
 
+@pytest.mark.live
 @pytest.mark.parametrize(
     "batch_fixture, expected_fixture",
     [

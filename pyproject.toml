@@ -91,6 +91,9 @@ env_files = [
   ".env",
   ".env.test"
 ]
+markers = [
+  "live: needs real external services, skipped unless NLP_LIVE_TESTS=1",
+]
 
 [tool.coverage.run]
 branch = true

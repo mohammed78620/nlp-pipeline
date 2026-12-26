@@ -1,17 +1,49 @@
+import os
 from copy import deepcopy
 from typing import Dict, Tuple
 
 import pytest
-from google.cloud import storage
+from google.cloud import aiplatform, storage
 from supabase import Client
+from vertexai.preview.language_models import TextEmbeddingModel, TextGenerationModel
 
 from nlp_pipeline.constants import SUPABASE, PipelineOutputs
 from nlp_pipeline.db import engine
 from nlp_pipeline.models.base import Base
 from nlp_pipeline.settings import CELERY_BROKER_URL, SUPABASE_SERVICE_KEY, ENV, Environment
+from nlp_pipeline.tests.fakes import FakeEndpoint, FakeStorageClient, OfflineModel
 
 if ENV != Environment.test:
     pytest.exit("Environment isn't configured to be test environment. Check ENV env var.", pytest.ExitCode.USAGE_ERROR)
+
+LIVE = os.environ.get("NLP_LIVE_TESTS") == "1"
+
+if not LIVE:
+    # Not done in a fixture as tasks look up their endpoint when their module is imported
+    aiplatform.Endpoint = FakeEndpoint
+    storage.Client = FakeStorageClient
+    TextEmbeddingModel.from_pretrained = OfflineModel
+    TextGenerationModel.from_pretrained = OfflineModel
+
+
+def pytest_collection_modifyitems(items):
+    """
+    Skip tests marked `live` unless real services are enabled
+    """
+    if LIVE:
+        return
+
+    for item in items:
+        if item.get_closest_marker("live"):
+            item.add_marker(pytest.mark.skip(reason="Needs real services. Set NLP_LIVE_TESTS=1 to run."))
+
+
+@pytest.fixture(autouse=True)
+def empty_fake_storage():
+    """
+    Stop files in the fake GCS leaking between tests
+    """
+    FakeStorageClient.buckets.clear()
 
 
 @pytest.fixture()

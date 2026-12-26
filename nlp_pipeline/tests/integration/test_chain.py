@@ -18,6 +18,9 @@ from nlp_pipeline.tasks.directory_reader_edgar import DirectoryReaderEdgar
 from nlp_pipeline.tasks.directory_reader_homepage import DirectoryReaderHomepage
 from nlp_pipeline.tasks.directory_reader_lexis_nexis import DirectoryReaderLexisNexis
 
+# Needs real GCP endpoints, buckets and running celery workers
+pytestmark = pytest.mark.live
+
 SOURCE_BUCKET = "dev-testing-versed-ai"
 SOURCE_PATH = "test_nlp_dir/source_test_data/"
 SOURCE_TEST_DATA_DIR = "nlp_pipeline/tests/data/integration/"  # relative path to local test data

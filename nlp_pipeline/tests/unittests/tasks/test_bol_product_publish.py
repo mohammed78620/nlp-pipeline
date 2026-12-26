@@ -96,6 +96,7 @@ def test_get_vid(input_fixture, expected_value, request):
     assert result_vid == expected_value
 
 
+@pytest.mark.live
 def test_run(bol_products_batch_1, test_db):
     article = bol_products_batch_1["articles"][0]
     vid = article["supplier_vid"]
@@ -117,6 +118,7 @@ def test_run(bol_products_batch_1, test_db):
         assert post_test is not None
 
 
+@pytest.mark.live
 def test_run_duplicate_bol_product(bol_products_batch_1, test_db):
     article = bol_products_batch_1["articles"][0]
     vid = article["supplier_vid"]
@@ -142,6 +144,7 @@ def test_run_duplicate_bol_product(bol_products_batch_1, test_db):
         assert post_test is not None
 
 
+@pytest.mark.live
 def test_raise_deadlock_exception_on_max_retries(mock_session, bol_products_batch_1, test_db):
 
     mock_session.commit.side_effect = DatabaseError(None, None, "deadlock detected")
